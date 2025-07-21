@@ -422,3 +422,5 @@ run().then(() => {
         console.log(`Server is running on port ${port}`);
     });
 }).catch(console.dir); 
+
+module.exports = app;
