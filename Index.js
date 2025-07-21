@@ -12,9 +12,11 @@ const port = process.env.PORT || 3000;
 const cors = require('cors');
 
 app.use(cors({
-  origin: '*',
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
+  origin: ['http://localhost:5173', 'https://staynest-a232a.web.app'],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  credentials: true,
 }));
+
 
 
 // app.use(cors());
