@@ -1,19 +1,18 @@
 
-
 const express = require('express');
 const cors = require('cors');
-require('dotenv').config(); // dotenv সবার উপরে রাখুন
+require('dotenv').config(); 
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 
-// --- নতুন লাইন: Stripe SDK ইম্পোর্ট ও ইনিশিয়ালাইজ করুন ---
+
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 const app = express();
 const port = process.env.PORT || 3000;
 
-// Middleware
+
 app.use(cors());
-app.use(express.json()); // to parse JSON request bodies
+app.use(express.json()); 
 
 const data = require('./apartments.json'); // Make sure this file exists and contains apartment data
 
