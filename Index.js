@@ -112,7 +112,7 @@ async function run() {
             }
         });
 
-        // GET user by email (for client-side role checking)
+        
         app.get('/users/:email', async (req, res) => {
             try {
                 const email = req.params.email;
@@ -128,10 +128,10 @@ async function run() {
         });
 
 
-        // ইউজার লিস্ট পাওয়ার GET API (admin panel এ ইউজার দেখার জন্য)
+        
         app.get('/users', async (req, res) => {
             try {
-                // Warning: This route is now unprotected. Any client can fetch all users.
+                
                 const users = await usersCollection.find().toArray();
                 res.send(users);
             } catch (err) {
@@ -139,8 +139,8 @@ async function run() {
             }
         });
 
-        // ইউজারের role update করার PUT API (Admin's Manage Members)
-        app.patch('/users/:email/role', async (req, res) => { // Changed to PATCH for partial update
+        
+        app.patch('/users/:email/role', async (req, res) => { 
             const email = req.params.email;
             const { role } = req.body;
 
