@@ -250,9 +250,9 @@ async function run() {
         // 4. Announcements
         app.post('/api/announcements', async (req, res) => {
             try {
-                // Warning: This route is now unprotected. Any client can make announcements.
+               
                 const announcement = req.body;
-                announcement.timestamp = new Date(); // Add timestamp
+                announcement.timestamp = new Date(); 
                 const result = await announcementsCollection.insertOne(announcement);
                 res.status(201).send({ insertedId: result.insertedId, message: 'Announcement created successfully!' });
             } catch (error) {
@@ -263,7 +263,7 @@ async function run() {
 
         app.get('/api/announcements', async (req, res) => {
             try {
-                const announcements = await announcementsCollection.find().sort({ timestamp: -1 }).toArray(); // Latest first
+                const announcements = await announcementsCollection.find().sort({ timestamp: -1 }).toArray(); 
                 res.send(announcements);
             } catch (error) {
                 console.error(error);
@@ -274,7 +274,7 @@ async function run() {
         // 5. Coupons
         app.post('/api/coupons', async (req, res) => {
             try {
-                // Warning: This route is now unprotected. Any client can add coupons.
+                
                 const coupon = req.body;
                 // Add validation if needed (e.g., unique coupon code)
                 const result = await couponsCollection.insertOne(coupon);
