@@ -169,10 +169,10 @@ async function run() {
         app.post('/api/agreements', async (req, res) => {
             try {
                 const agreement = req.body;
-                agreement.status = 'pending'; // Default status
-                agreement.requestDate = new Date(); // Add request date
+                agreement.status = 'pending'; 
+                agreement.requestDate = new Date(); 
 
-                // Check if user already has a pending or accepted agreement
+                
                 const existingAgreement = await agreementsCollection.findOne({
                     userEmail: agreement.userEmail,
                     status: { $in: ['pending', 'accepted'] }
@@ -190,10 +190,10 @@ async function run() {
             }
         });
 
-        // Get all agreement requests (Admin)
+        
         app.get('/api/agreements', async (req, res) => {
             try {
-                // Warning: This route is now unprotected. Any client can fetch all pending agreements.
+              
                 const agreements = await agreementsCollection.find({ status: 'pending' }).toArray();
                 res.send(agreements);
             } catch (error) {
@@ -202,7 +202,7 @@ async function run() {
             }
         });
 
-        // Update agreement status (Accept/Reject) - Admin
+        
         app.patch('/api/agreements/:id', async (req, res) => {
             try {
                 const id = req.params.id;
@@ -232,11 +232,11 @@ async function run() {
                     );
                     res.send({ message: 'Agreement accepted and user role updated to member!' });
                 } else {
-                    // If rejected, just acknowledge
+                    
                     res.send({ message: 'Agreement rejected.' });
                 }
 
-                // **এখানে পরিবর্তন করা হয়েছে: deleteOne লাইনটি if/else ব্লকের বাইরে আনা হয়েছে**
+              
                 await agreementsCollection.deleteOne({ _id: new ObjectId(id) });
 
 
