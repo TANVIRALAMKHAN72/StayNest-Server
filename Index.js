@@ -370,10 +370,10 @@ async function run() {
         });
 
 
-        // Get payment history for a user (Member)
+       
         app.get('/api/payments/:email', async (req, res) => {
             try {
-                // Warning: This route is now unprotected. Any client can fetch any user's payment history.
+                
                 const email = req.params.email;
                 const payments = await paymentsCollection.find({ memberEmail: email }).sort({ paymentDate: -1 }).toArray();
                 res.send(payments);
@@ -384,10 +384,10 @@ async function run() {
         });
 
 
-        // Challenge Task: Admin Profile Stats
+        
         app.get('/api/admin-stats', async (req, res) => {
             try {
-                // Warning: This route is now unprotected. Any client can fetch admin stats.
+              
 
                 const totalRooms = await apartmentCollection.countDocuments();
 
