@@ -276,7 +276,7 @@ async function run() {
             try {
                 
                 const coupon = req.body;
-                // Add validation if needed (e.g., unique coupon code)
+               
                 const result = await couponsCollection.insertOne(coupon);
                 res.status(201).send({ insertedId: result.insertedId, message: 'Coupon added successfully!' });
             } catch (error) {
@@ -295,12 +295,12 @@ async function run() {
             }
         });
 
-        // Challenge Task: Update Coupon Availability
+       
         app.patch('/api/coupons/:id/availability', async (req, res) => {
             try {
-                // Warning: This route is now unprotected. Any client can change coupon availability.
+                
                 const id = req.params.id;
-                const { available } = req.body; // Expecting boolean true/false
+                const { available } = req.body; 
 
                 if (typeof available !== 'boolean') {
                     return res.status(400).send({ message: 'Invalid availability status.' });
@@ -321,10 +321,10 @@ async function run() {
             }
         });
 
-        // --- নতুন API এন্ডপয়েন্ট: Stripe Payment Intent তৈরি করার জন্য ---
+        
         app.post('/create-payment-intent', async (req, res) => {
             const { price } = req.body;
-            // মূল্য সেন্টে রূপান্তর করুন, কারণ Stripe সেন্টে মূল্য নেয় (যেমন $10 = 1000 সেন্ট)
+          
             const amount = parseInt(price * 100);
 
             if (isNaN(amount) || amount <= 0) {
