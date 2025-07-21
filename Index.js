@@ -4,12 +4,10 @@ const cors = require('cors');
 require('dotenv').config(); 
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 
-
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 const app = express();
 const port = process.env.PORT || 3000;
-
 
 app.use(cors());
 app.use(express.json()); 
@@ -128,7 +126,6 @@ async function run() {
         });
 
 
-        
         app.get('/users', async (req, res) => {
             try {
                 
@@ -172,7 +169,6 @@ async function run() {
                 agreement.status = 'pending'; 
                 agreement.requestDate = new Date(); 
 
-                
                 const existingAgreement = await agreementsCollection.findOne({
                     userEmail: agreement.userEmail,
                     status: { $in: ['pending', 'accepted'] }
@@ -190,7 +186,6 @@ async function run() {
             }
         });
 
-        
         app.get('/api/agreements', async (req, res) => {
             try {
               
@@ -201,7 +196,6 @@ async function run() {
                 res.status(500).send({ message: 'Error fetching agreement requests' });
             }
         });
-
         
         app.patch('/api/agreements/:id', async (req, res) => {
             try {
@@ -294,7 +288,6 @@ async function run() {
                 res.status(500).send({ message: 'Error fetching coupons' });
             }
         });
-
        
         app.patch('/api/coupons/:id/availability', async (req, res) => {
             try {
@@ -305,7 +298,6 @@ async function run() {
                 if (typeof available !== 'boolean') {
                     return res.status(400).send({ message: 'Invalid availability status.' });
                 }
-
                 const result = await couponsCollection.updateOne(
                     { _id: new ObjectId(id) },
                     { $set: { available: available } }
@@ -349,12 +341,10 @@ async function run() {
         });
 
 
-       
         app.post('/api/payments', async (req, res) => {
             try {
                 const paymentInfo = req.body;
 
-                
                 console.log("Payment received with rent:", paymentInfo.paidRent); 
 
                 const result = await paymentsCollection.insertOne({
@@ -370,7 +360,6 @@ async function run() {
         });
 
 
-       
         app.get('/api/payments/:email', async (req, res) => {
             try {
                 
@@ -384,16 +373,12 @@ async function run() {
         });
 
 
-        
         app.get('/api/admin-stats', async (req, res) => {
             try {
-              
 
                 const totalRooms = await apartmentCollection.countDocuments();
 
-             
                 const acceptedAgreementsCount = await agreementsCollection.countDocuments({ status: 'checked' });
-             
 
                 const availableRooms = totalRooms - acceptedAgreementsCount;
 
@@ -430,7 +415,6 @@ async function run() {
         process.exit(1); 
     }
 }
-
 
 run().then(() => {
    
