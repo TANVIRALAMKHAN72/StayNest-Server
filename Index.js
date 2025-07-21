@@ -1,26 +1,40 @@
-
 const express = require('express');
-const cors = require('cors');
+const cors = require('cors'); 
 require('dotenv').config(); 
 const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
+
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 
 const app = express();
 const port = process.env.PORT || 3000;
 
-const cors = require('cors');
+const allowedOrigins = [
+  'https://staynest-a232a.web.app', 
+  'https://staynest-server.vercel.app' 
+  
+];
 
 app.use(cors({
-  origin: ['http://localhost:5173', 'https://staynest-a232a.web.app'],
+  origin: function (origin, callback) {
+    
+    if (!origin || allowedOrigins.includes(origin)) {
+      callback(null, true);
+    } else {
+    
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  credentials: true,
+  credentials: true 
 }));
 
 
+app.options('*', cors()); 
 
-// app.use(cors());
+
 app.use(express.json()); 
+
 
 const data = require('./apartments.json'); 
 
@@ -43,8 +57,11 @@ let paymentsCollection;
 
 async function run() {
     try {
+        
         await client.connect();
         const db = client.db("StayNest");
+
+    
         usersCollection = db.collection("users");
         apartmentCollection = db.collection("apartments");
         agreementsCollection = db.collection("agreements");
@@ -52,6 +69,7 @@ async function run() {
         couponsCollection = db.collection("coupons");
         paymentsCollection = db.collection("payments"); 
 
+        
         const count = await apartmentCollection.estimatedDocumentCount();
         if (count === 0) {
             await apartmentCollection.insertMany(data);
@@ -60,13 +78,10 @@ async function run() {
             console.log('ℹ️ Apartment data already exists.');
         }
 
-        // Ping test
-        // await db.command({ ping: 1 });
+        
         console.log("✅ Connected to MongoDB");
 
         
-
-        // 1. Apartments
         app.get('/api/apartments', async (req, res) => {
             try {
                 const page = parseInt(req.query.page) || 1;
@@ -82,7 +97,7 @@ async function run() {
 
                 res.send({ apartments, total });
             } catch (error) {
-                console.error(error);
+                console.error("Error fetching apartments:", error); 
                 res.status(500).send({ message: "Error fetching apartments" });
             }
         });
@@ -90,6 +105,10 @@ async function run() {
         app.get('/api/apartments/:id', async (req, res) => {
             try {
                 const id = req.params.id;
+                
+                if (!ObjectId.isValid(id)) {
+                    return res.status(400).send({ message: 'Invalid apartment ID format' });
+                }
                 const apartment = await apartmentCollection.findOne({ _id: new ObjectId(id) });
 
                 if (!apartment) {
@@ -97,16 +116,15 @@ async function run() {
                 }
                 res.send(apartment);
             } catch (error) {
-                console.error(error);
+                console.error("Error fetching apartment:", error);
                 res.status(500).send({ message: 'Error fetching apartment' });
             }
         });
 
-        // 2. Users (Authentication and Role Management)
+        
         app.post('/users', async (req, res) => {
             const user = req.body;
-            
-            user.role = 'user';
+            user.role = 'user'; 
 
             try {
                 const existingUser = await usersCollection.findOne({ email: user.email });
@@ -116,11 +134,11 @@ async function run() {
                 const result = await usersCollection.insertOne(user);
                 res.status(201).send(result);
             } catch (err) {
+                console.error("Error creating user:", err);
                 res.status(500).send({ message: 'Error creating user' });
             }
         });
 
-        
         app.get('/users/:email', async (req, res) => {
             try {
                 const email = req.params.email;
@@ -130,23 +148,21 @@ async function run() {
                 }
                 res.send(user);
             } catch (err) {
-                console.error(err);
+                console.error("Error fetching user data:", err);
                 res.status(500).send({ message: 'Error fetching user data' });
             }
         });
 
-
         app.get('/users', async (req, res) => {
             try {
-                
                 const users = await usersCollection.find().toArray();
                 res.send(users);
             } catch (err) {
+                console.error("Error fetching users:", err);
                 res.status(500).send({ message: 'Error fetching users' });
             }
         });
 
-        
         app.patch('/users/:email/role', async (req, res) => { 
             const email = req.params.email;
             const { role } = req.body;
@@ -167,21 +183,22 @@ async function run() {
 
                 res.send({ message: 'Role updated successfully' });
             } catch (error) {
-                console.error(error);
+                console.error("Error updating role:", error);
                 res.status(500).send({ message: 'Error updating role' });
             }
         });
 
-        // 3. Agreements
+        
         app.post('/api/agreements', async (req, res) => {
             try {
                 const agreement = req.body;
                 agreement.status = 'pending'; 
                 agreement.requestDate = new Date(); 
 
+                
                 const existingAgreement = await agreementsCollection.findOne({
                     userEmail: agreement.userEmail,
-                    status: { $in: ['pending', 'accepted'] }
+                    status: { $in: ['pending', 'accepted'] } 
                 });
 
                 if (existingAgreement) {
@@ -191,18 +208,18 @@ async function run() {
                 const result = await agreementsCollection.insertOne(agreement);
                 res.status(201).send({ insertedId: result.insertedId, message: "Agreement request submitted successfully!" });
             } catch (error) {
-                console.error(error);
+                console.error("Error creating agreement request:", error);
                 res.status(500).send({ message: 'Error creating agreement request' });
             }
         });
 
         app.get('/api/agreements', async (req, res) => {
             try {
-              
+            
                 const agreements = await agreementsCollection.find({ status: 'pending' }).toArray();
                 res.send(agreements);
             } catch (error) {
-                console.error(error);
+                console.error("Error fetching agreement requests:", error);
                 res.status(500).send({ message: 'Error fetching agreement requests' });
             }
         });
@@ -210,6 +227,10 @@ async function run() {
         app.patch('/api/agreements/:id', async (req, res) => {
             try {
                 const id = req.params.id;
+                if (!ObjectId.isValid(id)) {
+                    return res.status(400).send({ message: 'Invalid agreement ID format' });
+                }
+
                 const { status, userEmail, floorNo, blockName, apartmentNo, rent } = req.body;
 
                 console.log("Rent received on server (PATCH route):", rent);
@@ -224,6 +245,7 @@ async function run() {
                         console.warn(`সতর্কতা: ইউজার ${userEmail} এর জন্য প্রাপ্ত রেন্টের মান অবৈধ (${rent}), এটি NaN এ পার্স করা হয়েছে।`);
                     }
 
+                    
                     await usersCollection.updateOne(
                         { email: userEmail },
                         {
@@ -234,57 +256,57 @@ async function run() {
                             }
                         }
                     );
+
+                    
+                    await agreementsCollection.updateOne(
+                        { _id: new ObjectId(id) },
+                        { $set: { status: 'accepted', acceptDate: new Date() } }
+                    );
+
                     res.send({ message: 'Agreement accepted and user role updated to member!' });
                 } else {
                     
+                    await agreementsCollection.deleteOne({ _id: new ObjectId(id) });
                     res.send({ message: 'Agreement rejected.' });
                 }
-
-              
-                await agreementsCollection.deleteOne({ _id: new ObjectId(id) });
-
-
             } catch (error) {
-                console.error(error);
+                console.error("Error processing agreement request:", error);
                 res.status(500).send({ message: 'Error processing agreement request' });
             }
         });
 
-
-        // 4. Announcements
+        
         app.post('/api/announcements', async (req, res) => {
             try {
-               
                 const announcement = req.body;
                 announcement.timestamp = new Date(); 
                 const result = await announcementsCollection.insertOne(announcement);
                 res.status(201).send({ insertedId: result.insertedId, message: 'Announcement created successfully!' });
             } catch (error) {
-                console.error(error);
+                console.error("Error creating announcement:", error);
                 res.status(500).send({ message: 'Error creating announcement' });
             }
         });
 
         app.get('/api/announcements', async (req, res) => {
             try {
+            
                 const announcements = await announcementsCollection.find().sort({ timestamp: -1 }).toArray(); 
                 res.send(announcements);
             } catch (error) {
-                console.error(error);
+                console.error("Error fetching announcements:", error);
                 res.status(500).send({ message: 'Error fetching announcements' });
             }
         });
 
-        // 5. Coupons
+        
         app.post('/api/coupons', async (req, res) => {
             try {
-                
                 const coupon = req.body;
-               
                 const result = await couponsCollection.insertOne(coupon);
                 res.status(201).send({ insertedId: result.insertedId, message: 'Coupon added successfully!' });
             } catch (error) {
-                console.error(error);
+                console.error("Error adding coupon:", error);
                 res.status(500).send({ message: 'Error adding coupon' });
             }
         });
@@ -294,15 +316,17 @@ async function run() {
                 const coupons = await couponsCollection.find().toArray();
                 res.send(coupons);
             } catch (error) {
-                console.error(error);
+                console.error("Error fetching coupons:", error);
                 res.status(500).send({ message: 'Error fetching coupons' });
             }
         });
-       
+        
         app.patch('/api/coupons/:id/availability', async (req, res) => {
             try {
-                
                 const id = req.params.id;
+                if (!ObjectId.isValid(id)) {
+                    return res.status(400).send({ message: 'Invalid coupon ID format' });
+                }
                 const { available } = req.body; 
 
                 if (typeof available !== 'boolean') {
@@ -318,7 +342,7 @@ async function run() {
                 }
                 res.send({ message: 'Coupon availability updated successfully!' });
             } catch (error) {
-                console.error(error);
+                console.error("Error updating coupon availability:", error);
                 res.status(500).send({ message: 'Error updating coupon availability' });
             }
         });
@@ -326,7 +350,7 @@ async function run() {
         
         app.post('/create-payment-intent', async (req, res) => {
             const { price } = req.body;
-          
+            
             const amount = parseInt(price * 100);
 
             if (isNaN(amount) || amount <= 0) {
@@ -334,7 +358,6 @@ async function run() {
             }
 
             try {
-                
                 const paymentIntent = await stripe.paymentIntents.create({
                     amount: amount,
                     currency: 'usd', 
@@ -350,7 +373,6 @@ async function run() {
             }
         });
 
-
         app.post('/api/payments', async (req, res) => {
             try {
                 const paymentInfo = req.body;
@@ -364,31 +386,28 @@ async function run() {
                 });
                 res.status(201).send({ insertedId: result.insertedId, message: 'Payment recorded successfully!' });
             } catch (error) {
-                console.error(error);
+                console.error("Error recording payment:", error);
                 res.status(500).send({ message: 'Error recording payment' });
             }
         });
 
-
         app.get('/api/payments/:email', async (req, res) => {
             try {
-                
                 const email = req.params.email;
                 const payments = await paymentsCollection.find({ memberEmail: email }).sort({ paymentDate: -1 }).toArray();
                 res.send(payments);
             } catch (error) {
-                console.error(error);
+                console.error("Error fetching payment history:", error);
                 res.status(500).send({ message: 'Error fetching payment history' });
             }
         });
 
-
+        
         app.get('/api/admin-stats', async (req, res) => {
             try {
-
                 const totalRooms = await apartmentCollection.countDocuments();
-
-                const acceptedAgreementsCount = await agreementsCollection.countDocuments({ status: 'checked' });
+                
+                const acceptedAgreementsCount = await agreementsCollection.countDocuments({ status: 'accepted' });
 
                 const availableRooms = totalRooms - acceptedAgreementsCount;
 
@@ -409,28 +428,27 @@ async function run() {
                     totalAdmins 
                 });
             } catch (error) {
-                console.error(error);
+                console.error("Error fetching admin statistics:", error);
                 res.status(500).send({ message: 'Error fetching admin statistics' });
             }
         });
 
-       
         app.get('/', (req, res) => {
             res.send('StayNest Server is running!');
         });
 
-
     } catch (err) {
         console.error("Failed to connect to MongoDB or initialize collections:", err);
+        
         process.exit(1); 
     }
 }
 
 run().then(() => {
-   
     app.listen(port, () => {
         console.log(`Server is running on port ${port}`);
     });
 }).catch(console.dir); 
+
 
 module.exports = app;
