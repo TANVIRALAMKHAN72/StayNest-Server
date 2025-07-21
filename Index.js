@@ -9,12 +9,13 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const app = express();
 const port = process.env.PORT || 3000;
 
+const cors = require('cors');
 
 app.use(cors({
-  origin: ['http://localhost:5173', 'https://staynest-server.vercel.app'],
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  credentials: true
+  origin: '*',
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS']
 }));
+
 
 // app.use(cors());
 app.use(express.json()); 
