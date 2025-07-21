@@ -427,14 +427,14 @@ async function run() {
 
     } catch (err) {
         console.error("Failed to connect to MongoDB or initialize collections:", err);
-        process.exit(1); // Exit process if database connection fails
+        process.exit(1); 
     }
 }
 
-// Call run function to connect to DB and start server
+
 run().then(() => {
-    // Start server only after successful database connection and API endpoint setup
+   
     app.listen(port, () => {
         console.log(`Server is running on port ${port}`);
     });
-}).catch(console.dir); // Catch any errors from the run() function
+}).catch(console.dir); 
