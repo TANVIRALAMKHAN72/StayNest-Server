@@ -1,0 +1,128 @@
+[
+  {
+    "image": "https://i.ibb.co/9nKx7DK/apartment1.jpg",
+    "floorNo": 1,
+    "blockName": "A",
+    "apartmentNo": "A1-101",
+    "rent": 15000
+  },
+  {
+    "image": "https://i.ibb.co/LgDK5tk/apartment2.jpg",
+    "floorNo": 2,
+    "blockName": "A",
+    "apartmentNo": "A2-102",
+    "rent": 18000
+  },
+  {
+    "image": "https://i.ibb.co/NpnKyqS/apartment3.jpg",
+    "floorNo": 3,
+    "blockName": "B",
+    "apartmentNo": "B3-103",
+    "rent": 20000
+  },
+  {
+    "image": "https://i.ibb.co/tmw9qxf/apartment4.jpg",
+    "floorNo": 4,
+    "blockName": "B",
+    "apartmentNo": "B4-104",
+    "rent": 21000
+  },
+  {
+    "image": "https://i.ibb.co/6DsPXnL/apartment5.jpg",
+    "floorNo": 5,
+    "blockName": "C",
+    "apartmentNo": "C5-105",
+    "rent": 23000
+  },
+  {
+    "image": "https://i.ibb.co/CHZpKcf/apartment6.jpg",
+    "floorNo": 6,
+    "blockName": "C",
+    "apartmentNo": "C6-106",
+    "rent": 25000
+  },
+  {
+    "image": "https://i.ibb.co/mFHZTZS/apartment7.jpg",
+    "floorNo": 7,
+    "blockName": "D",
+    "apartmentNo": "D7-107",
+    "rent": 27000
+  },
+  {
+    "image": "https://i.ibb.co/LYYhRZ1/apartment8.jpg",
+    "floorNo": 8,
+    "blockName": "D",
+    "apartmentNo": "D8-108",
+    "rent": 30000
+  },
+  {
+    "image": "https://i.ibb.co/6r5Xbjn/apartment9.jpg",
+    "floorNo": 9,
+    "blockName": "E",
+    "apartmentNo": "E9-109",
+    "rent": 19000
+  },
+  {
+    "image": "https://i.ibb.co/d7FjKx1/apartment10.jpg",
+    "floorNo": 10,
+    "blockName": "E",
+    "apartmentNo": "E10-110",
+    "rent": 16000
+  },
+  {
+    "image": "https://i.ibb.co/mN91JdG/apartment11.jpg",
+    "floorNo": 11,
+    "blockName": "F",
+    "apartmentNo": "F11-111",
+    "rent": 26000
+  },
+  {
+    "image": "https://i.ibb.co/FmYFzGf/apartment12.jpg",
+    "floorNo": 12,
+    "blockName": "F",
+    "apartmentNo": "F12-112",
+    "rent": 22000
+  },
+  {
+    "image": "https://i.ibb.co/WnxGpbH/apartment13.jpg",
+    "floorNo": 13,
+    "blockName": "G",
+    "apartmentNo": "G13-113",
+    "rent": 17000
+  },
+  {
+    "image": "https://i.ibb.co/xjqbT6R/apartment14.jpg",
+    "floorNo": 14,
+    "blockName": "G",
+    "apartmentNo": "G14-114",
+    "rent": 28000
+  },
+  {
+    "image": "https://i.ibb.co/hd9k2qK/apartment15.jpg",
+    "floorNo": 15,
+    "blockName": "H",
+    "apartmentNo": "H15-115",
+    "rent": 19500
+  },
+  {
+    "image": "https://i.ibb.co/qCPbPnp/apartment16.jpg",
+    "floorNo": 16,
+    "blockName": "H",
+    "apartmentNo": "H16-116",
+    "rent": 24000
+  },
+  {
+    "image": "https://i.ibb.co/vjR94Xg/apartment17.jpg",
+    "floorNo": 17,
+    "blockName": "I",
+    "apartmentNo": "I17-117",
+    "rent": 26500
+  },
+  {
+    "image": "https://i.ibb.co/NyzXJx3/apartment18.jpg",
+    "floorNo": 18,
+    "blockName": "I",
+    "apartmentNo": "I18-118",
+    "rent": 31000
+  }
+]
