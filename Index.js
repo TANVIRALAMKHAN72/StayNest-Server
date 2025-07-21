@@ -332,11 +332,11 @@ async function run() {
             }
 
             try {
-                // একটি PaymentIntent তৈরি করুন
+                
                 const paymentIntent = await stripe.paymentIntents.create({
                     amount: amount,
-                    currency: 'usd', // আপনার পেমেন্টের মুদ্রা (USD, BDT ইত্যাদি)
-                    payment_method_types: ['card'], // আপনি এখানে আরও মেথড যোগ করতে পারেন
+                    currency: 'usd', 
+                    payment_method_types: ['card'], 
                 });
 
                 res.send({
@@ -349,18 +349,18 @@ async function run() {
         });
 
 
-        // 6. Payment (আপনার বিদ্যমান /api/payments রুট)
+       
         app.post('/api/payments', async (req, res) => {
             try {
                 const paymentInfo = req.body;
 
-                // **এই লাইনটি যোগ করুন**
-                console.log("Payment received with rent:", paymentInfo.paidRent); // 'paidRent' ব্যবহার করা ভালো, যেহেতু এটি ডিসকাউন্টের পর এর মান
+                
+                console.log("Payment received with rent:", paymentInfo.paidRent); 
 
                 const result = await paymentsCollection.insertOne({
                     ...paymentInfo,
                     paymentDate: new Date(),
-                    status: 'completed' // আসল পেমেন্ট সফল হলে 'completed' হবে
+                    status: 'completed' 
                 });
                 res.status(201).send({ insertedId: result.insertedId, message: 'Payment recorded successfully!' });
             } catch (error) {
