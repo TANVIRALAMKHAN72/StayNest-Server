@@ -391,11 +391,9 @@ async function run() {
 
                 const totalRooms = await apartmentCollection.countDocuments();
 
-                // Count accepted agreements for unavailable rooms (assuming 'agreements' implies unavailability if status is 'accepted')
+             
                 const acceptedAgreementsCount = await agreementsCollection.countDocuments({ status: 'checked' });
-                // Note: The previous logic `role: 'member'` in `acceptedAgreementsCount` was incorrect
-                // as 'agreements' collection itself doesn't have a 'role' field.
-                // It's the user whose role changes. Here we count checked agreements.
+             
 
                 const availableRooms = totalRooms - acceptedAgreementsCount;
 
@@ -404,7 +402,7 @@ async function run() {
 
                 const totalUsers = await usersCollection.countDocuments({ role: 'user' });
                 const totalMembers = await usersCollection.countDocuments({ role: 'member' });
-                const totalAdmins = await usersCollection.countDocuments({ role: 'admin' }); // Add admin count for completeness
+                const totalAdmins = await usersCollection.countDocuments({ role: 'admin' }); 
 
                 res.send({
                     totalRooms,
@@ -413,7 +411,7 @@ async function run() {
                     percentageUnavailable: percentageUnavailable.toFixed(2),
                     totalUsers,
                     totalMembers,
-                    totalAdmins // Send admin count
+                    totalAdmins 
                 });
             } catch (error) {
                 console.error(error);
@@ -421,7 +419,7 @@ async function run() {
             }
         });
 
-        // Sample Route
+       
         app.get('/', (req, res) => {
             res.send('StayNest Server is running!');
         });
