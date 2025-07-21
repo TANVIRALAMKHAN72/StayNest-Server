@@ -14,7 +14,7 @@ const port = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json()); 
 
-const data = require('./apartments.json'); // Make sure this file exists and contains apartment data
+const data = require('./apartments.json'); 
 
 const uri = `mongodb+srv://${process.env.DB_USER}:${process.env.DB_PASSWORD}@nexus0.ytaptl9.mongodb.net/?retryWrites=true&w=majority&appName=Nexus0`;
 
@@ -42,7 +42,7 @@ async function run() {
         agreementsCollection = db.collection("agreements");
         announcementsCollection = db.collection("announcements");
         couponsCollection = db.collection("coupons");
-        paymentsCollection = db.collection("payments"); // Initialize paymentsCollection here
+        paymentsCollection = db.collection("payments"); 
 
         const count = await apartmentCollection.estimatedDocumentCount();
         if (count === 0) {
@@ -56,7 +56,7 @@ async function run() {
         // await db.command({ ping: 1 });
         console.log("✅ Connected to MongoDB");
 
-        // --- API Endpoints ---
+        
 
         // 1. Apartments
         app.get('/api/apartments', async (req, res) => {
@@ -97,7 +97,7 @@ async function run() {
         // 2. Users (Authentication and Role Management)
         app.post('/users', async (req, res) => {
             const user = req.body;
-            // default role "user" for new registrations
+            
             user.role = 'user';
 
             try {
