@@ -11,8 +11,8 @@ const port = process.env.PORT || 3000;
 
 
 app.use(cors({
-  origin: ['https://staynest-a232a.web.app', 'https://staynest-server.vercel.app'],
-  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+ origin: ['http://localhost:5173', 'https://staynest-a232a.web.app', 'https://staynest-server.vercel.app'],
+   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   credentials: true
 }));
 
