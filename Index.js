@@ -40,7 +40,7 @@ let paymentsCollection;
 
 async function run() {
     try {
-        await client.connect();
+        // await client.connect();
         const db = client.db("StayNest");
         usersCollection = db.collection("users");
         apartmentCollection = db.collection("apartments");
