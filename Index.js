@@ -433,7 +433,7 @@ run().then(() => {
             fetch(serverUrl)
                 .then(res => console.log(`✅ Server pinged successfully at ${new Date().toLocaleTimeString()}`))
                 .catch(err => console.error(`❌ Error pinging server:`, err.message));
-        }, 5 * 60 * 1000); 
+        }, 3 * 60 * 1000); 
     });
 }).catch(console.dir); 
 
