@@ -40,7 +40,7 @@ let paymentsCollection;
 
 async function run() {
     try {
-        // await client.connect();
+        await client.connect();
         const db = client.db("StayNest");
         usersCollection = db.collection("users");
         apartmentCollection = db.collection("apartments");
@@ -427,6 +427,13 @@ run().then(() => {
    
     app.listen(port, () => {
         console.log(`Server is running on port ${port}`);
+
+          setInterval(() => {
+            const serverUrl = 'https://staynest-server.vercel.app'; 
+            fetch(serverUrl)
+                .then(res => console.log(`✅ Server pinged successfully at ${new Date().toLocaleTimeString()}`))
+                .catch(err => console.error(`❌ Error pinging server:`, err.message));
+        }, 5 * 60 * 1000); 
     });
 }).catch(console.dir); 
 
