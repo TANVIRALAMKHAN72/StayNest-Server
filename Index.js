@@ -9,14 +9,11 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 
-app.use(cors({
- origin: ['http://localhost:5173', 'https://staynest-a232a.web.app', 'https://staynest-server.vercel.app'],
-   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-  credentials: true
-}));
+app.use(cors()); 
+app.use(express.json());
 
 // app.use(cors());
-app.use(express.json()); 
+// app.use(express.json()); 
 
 const data = require('./apartments.json'); 
 
